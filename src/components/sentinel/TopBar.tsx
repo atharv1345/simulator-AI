@@ -19,104 +19,100 @@ export const TopBar = ({ status, riskScore, threatsBlocked, attacksDetected, mod
   }, []);
 
   const isAttack = status === "under-attack";
-  const riskColor = riskScore >= 7 ? "neon-red" : riskScore >= 4 ? "neon-amber" : "neon-green";
 
   return (
-    <header className="glass-panel mx-3 mt-3 px-5 py-3 flex items-center gap-6">
+    <header className="h-14 px-4 flex items-center gap-3 bg-[#050A14]/80 border-b border-cyan-500/20 backdrop-blur-xl flex-shrink-0">
       {/* Logo */}
-      <div className="flex items-center gap-3 pr-6 border-r border-border/40">
-        <div className="relative">
-          <div className="absolute inset-0 rounded-full bg-primary/30 blur-md animate-pulse-glow" />
-          <Shield className="relative h-7 w-7 text-primary" strokeWidth={2.5} />
-        </div>
+      <div className="flex items-center gap-3 pr-6 border-r border-white/10">
+        <Shield className="h-7 w-7 text-cyan-400" strokeWidth={1.5} />
         <div>
-          <div className="font-display font-black text-lg tracking-widest text-foreground leading-none">
-            SENTINEL<span className="text-primary">AI</span>
+          <div className="font-display text-xl font-bold tracking-wider text-white">
+            Sentinel<span className="text-cyan-400">AI</span>
           </div>
-          <div className="text-[9px] uppercase tracking-[0.3em] text-muted-foreground mt-0.5">
-            Cyber Defense Grid
+          <div className="text-[10px] uppercase tracking-[0.2em] text-cyan-400/60">
+            Cyber Defense Simulator
           </div>
         </div>
       </div>
 
-      {/* Status */}
+      {/* System Status */}
       <div className={cn(
-        "flex items-center gap-2.5 px-4 py-2 rounded-md border transition-all",
+        "flex items-center gap-2 px-3 py-1.5 rounded-lg border bg-black/40",
         isAttack
-          ? "border-neon-red/50 bg-neon-red/10 shadow-[0_0_20px_hsl(var(--neon-red)/0.25)]"
-          : "border-neon-green/40 bg-neon-green/5"
+          ? "border-red-500/50 bg-red-500/10 shadow-[0_0_20px_rgba(239,68,68,0.3)]"
+          : "border-emerald-500/50 bg-emerald-500/10"
       )}>
-        <span className={cn(
-          "h-2.5 w-2.5 rounded-full animate-blink",
-          isAttack ? "bg-neon-red shadow-[0_0_10px_hsl(var(--neon-red))]" : "bg-neon-green shadow-[0_0_10px_hsl(var(--neon-green))]"
-        )} />
+        <AlertTriangle className={cn("h-4 w-4", isAttack ? "text-red-400" : "text-emerald-400")} />
         <div>
-          <div className="text-[9px] uppercase tracking-widest text-muted-foreground">System Status</div>
-          <div className={cn("text-xs font-bold uppercase tracking-wider", isAttack ? "neon-text-red" : "neon-text-green")}>
-            {isAttack ? "Under Attack" : "Protected"}
+          <div className="text-[8px] uppercase tracking-wider text-white/50">System Status</div>
+          <div className={cn("text-xs font-bold uppercase tracking-wider", isAttack ? "text-red-400" : "text-emerald-400")}>
+            {isAttack ? "⚠ Under Attack" : "Protected"}
           </div>
         </div>
       </div>
 
       {/* Risk Score */}
-      <Stat
-        icon={<AlertTriangle className="h-4 w-4" />}
-        label="Risk Score"
-        value={
+      <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-white/10 bg-black/40">
+        <Zap className="h-4 w-4 text-red-400" />
+        <div>
+          <div className="text-[8px] uppercase tracking-wider text-white/50">Risk Score</div>
           <div className="flex items-baseline gap-1">
-            <span className={`neon-text-${riskColor === 'neon-red' ? 'red' : riskColor === 'neon-amber' ? 'amber' : 'green'} text-xl font-display font-black`}>
-              {riskScore.toFixed(1)}
-            </span>
-            <span className="text-[10px] text-muted-foreground">/10</span>
+            <span className="text-lg font-display font-bold text-red-400">{riskScore.toFixed(1)}</span>
+            <span className="text-xs text-white/40">/ 10</span>
           </div>
-        }
-        accent={riskColor}
-      />
+        </div>
+      </div>
 
-      <Stat
-        icon={<Shield className="h-4 w-4" />}
-        label="Threats Blocked"
-        value={<span className="neon-text-green text-xl font-display font-black">{threatsBlocked.toLocaleString()}</span>}
-        accent="neon-green"
-      />
+      {/* Threats Blocked */}
+      <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-white/10 bg-black/40">
+        <Shield className="h-4 w-4 text-emerald-400" />
+        <div>
+          <div className="text-[8px] uppercase tracking-wider text-white/50">Threats Blocked</div>
+          <div className="text-lg font-display font-bold text-emerald-400">
+            {threatsBlocked.toLocaleString()}
+          </div>
+        </div>
+      </div>
 
-      <Stat
-        icon={<Activity className="h-4 w-4" />}
-        label="Attacks Detected"
-        value={<span className="neon-text-red text-xl font-display font-black">{attacksDetected}</span>}
-        accent="neon-red"
-      />
+      {/* Attacks Detected */}
+      <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-white/10 bg-black/40">
+        <Activity className="h-4 w-4 text-red-400" />
+        <div>
+          <div className="text-[8px] uppercase tracking-wider text-white/50">Attacks Detected</div>
+          <div className="text-lg font-display font-bold text-red-400">
+            {attacksDetected}
+          </div>
+        </div>
+      </div>
 
       <div className="flex-1" />
 
-      {/* Mode toggle */}
+      {/* Mode Toggle */}
       <button
         onClick={onModeToggle}
-        className="group flex items-center gap-3 px-4 py-2 rounded-md border border-border/60 hover:border-primary/60 transition-all hover:shadow-[var(--glow-cyan)]"
+        className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-cyan-500/30 bg-black/40 hover:bg-cyan-500/10 transition-colors"
       >
-        <Cpu className="h-4 w-4 text-primary" />
+        <Cpu className="h-5 w-5 text-cyan-400" />
         <div className="text-left">
-          <div className="text-[9px] uppercase tracking-widest text-muted-foreground">Mode</div>
-          <div className="text-xs font-bold uppercase tracking-wider text-foreground">{mode}</div>
+          <div className="text-[9px] uppercase tracking-wider text-white/50">Mode</div>
+          <div className="text-sm font-bold uppercase tracking-wider text-cyan-400">{mode}</div>
         </div>
-        <div className="relative h-5 w-10 rounded-full bg-muted/60 border border-border/60">
+        <div className="relative h-5 w-9 rounded-full bg-black/60 border border-cyan-500/30">
           <div className={cn(
-            "absolute top-0.5 h-3.5 w-3.5 rounded-full transition-all",
-            mode === "autonomous"
-              ? "left-[22px] bg-primary shadow-[0_0_8px_hsl(var(--primary))]"
-              : "left-0.5 bg-neon-amber shadow-[0_0_8px_hsl(var(--neon-amber))]"
+            "absolute top-0.5 h-3.5 w-3.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] transition-all",
+            mode === "autonomous" ? "left-5" : "left-0.5"
           )} />
         </div>
       </button>
 
       {/* Time */}
-      <div className="flex items-center gap-2 pl-4 border-l border-border/40">
-        <Clock className="h-4 w-4 text-primary" />
+      <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-white/10 bg-black/40">
+        <Clock className="h-4 w-4 text-cyan-400" />
         <div className="text-right">
-          <div className="font-mono text-base font-bold text-foreground tracking-wider">
-            {time.toLocaleTimeString("en-GB")}
+          <div className="font-mono text-base font-bold text-white tracking-wider">
+            {time.toLocaleTimeString("en-GB", { hour12: false })}
           </div>
-          <div className="text-[9px] uppercase tracking-widest text-muted-foreground">
+          <div className="text-[8px] uppercase tracking-wider text-cyan-400/60">
             UTC {time.toISOString().slice(0, 10)}
           </div>
         </div>
@@ -124,13 +120,3 @@ export const TopBar = ({ status, riskScore, threatsBlocked, attacksDetected, mod
     </header>
   );
 };
-
-const Stat = ({ icon, label, value, accent }: { icon: React.ReactNode; label: string; value: React.ReactNode; accent: string }) => (
-  <div className="flex items-center gap-2.5 px-3">
-    <div className={`text-${accent}`}>{icon}</div>
-    <div>
-      <div className="text-[9px] uppercase tracking-widest text-muted-foreground">{label}</div>
-      <div className="leading-tight">{value}</div>
-    </div>
-  </div>
-);

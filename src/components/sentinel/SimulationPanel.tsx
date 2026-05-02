@@ -1,15 +1,15 @@
 import { useState } from "react";
-import { Play, Square, RotateCcw, Lock, Network, Code2, Zap } from "lucide-react";
+import { Play, Square, RotateCcw, Lock, Globe, Code2, Zap, Bot } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const CATEGORIES = [
-  { id: "auth", label: "Authentication", icon: Lock, color: "neon-amber" },
-  { id: "network", label: "Network", icon: Network, color: "neon-blue" },
-  { id: "application", label: "Application", icon: Code2, color: "neon-purple" },
+  { id: "auth", label: "Authentication", icon: Lock },
+  { id: "network", label: "Network", icon: Globe },
+  { id: "application", label: "Application", icon: Code2 },
 ] as const;
 
 const ATTACK_TYPES: Record<string, string[]> = {
-  auth: ["Brute Force", "Credential Stuffing", "Session Hijack", "MFA Bypass"],
+  auth: ["Brute Force", "DDoS", "API Abuse", "SQL Injection", "Port Scan", "DNS Poisoning"],
   network: ["DDoS", "Port Scan", "MITM", "DNS Poisoning"],
   application: ["API Abuse", "SQL Injection", "XSS", "RCE Exploit"],
 };
@@ -33,18 +33,22 @@ export const SimulationPanel = (p: Props) => {
   const attacks = ATTACK_TYPES[p.selectedCategory] ?? [];
 
   return (
-    <aside className="glass-panel flex flex-col h-full overflow-hidden">
-      <div className="panel-header">
-        <div className="panel-title">
-          <Zap className="h-3 w-3" />
-          Simulation Control
+    <aside className="flex flex-col h-full bg-[#0a0f1c]/80 border border-cyan-500/20 rounded-lg overflow-hidden">
+      {/* Header */}
+      <div className="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-black/40">
+        <div className="flex items-center gap-2">
+          <Bot className="h-4 w-4 text-cyan-400" />
+          <span className="text-xs font-bold uppercase tracking-wider text-cyan-400">Simulation Control</span>
         </div>
-        <span className="text-[9px] text-muted-foreground tracking-widest">SECTOR-01</span>
       </div>
 
-      <div className="flex-1 overflow-y-auto scrollbar-thin p-4 space-y-5">
-        {/* Category */}
-        <Section label="Attack Category">
+      <div className="flex-1 overflow-y-auto p-4 space-y-5">
+        {/* 1. Attack Category */}
+        <div>
+          <div className="flex items-center gap-2 mb-3">
+            <span className="flex items-center justify-center h-5 w-5 rounded bg-cyan-500/20 text-[10px] font-bold text-cyan-400">1</span>
+            <span className="text-[10px] font-bold uppercase tracking-wider text-white/70">Attack Category</span>
+          </div>
           <div className="grid grid-cols-3 gap-2">
             {CATEGORIES.map((c) => {
               const Icon = c.icon;
@@ -54,16 +58,16 @@ export const SimulationPanel = (p: Props) => {
                   key={c.id}
                   onClick={() => p.onCategory(c.id)}
                   className={cn(
-                    "group relative flex flex-col items-center gap-1.5 py-3 px-2 rounded-md border transition-all",
+                    "flex flex-col items-center gap-2 py-3 px-2 rounded-lg border transition-all",
                     active
-                      ? `border-${c.color} bg-${c.color}/10 shadow-[0_0_15px_hsl(var(--${c.color})/0.3)]`
-                      : "border-border/40 hover:border-border bg-muted/20"
+                      ? "border-cyan-500/50 bg-cyan-500/10 shadow-[0_0_15px_rgba(34,211,238,0.2)]"
+                      : "border-white/10 bg-black/40 hover:border-white/20"
                   )}
                 >
-                  <Icon className={cn("h-5 w-5", active ? `text-${c.color}` : "text-muted-foreground")} />
+                  <Icon className={cn("h-5 w-5", active ? "text-cyan-400" : "text-white/40")} />
                   <span className={cn(
-                    "text-[9px] font-bold uppercase tracking-wider text-center leading-tight",
-                    active ? "text-foreground" : "text-muted-foreground"
+                    "text-[9px] font-bold uppercase tracking-wider text-center",
+                    active ? "text-white" : "text-white/50"
                   )}>
                     {c.label}
                   </span>
@@ -71,79 +75,116 @@ export const SimulationPanel = (p: Props) => {
               );
             })}
           </div>
-        </Section>
+        </div>
 
-        {/* Attack types */}
-        <Section label="Attack Vector">
+        {/* 2. Attack Type */}
+        <div>
+          <div className="flex items-center gap-2 mb-3">
+            <span className="flex items-center justify-center h-5 w-5 rounded bg-cyan-500/20 text-[10px] font-bold text-cyan-400">2</span>
+            <span className="text-[10px] font-bold uppercase tracking-wider text-white/70">Attack Type</span>
+          </div>
           <div className="grid grid-cols-2 gap-2">
-            {attacks.map((a) => {
+            {attacks.slice(0, 6).map((a) => {
               const active = p.selectedAttack === a;
               return (
                 <button
                   key={a}
                   onClick={() => p.onAttack(a)}
                   className={cn(
-                    "px-3 py-2 rounded text-[11px] font-bold uppercase tracking-wider border transition-all text-left",
+                    "flex items-center gap-2 px-3 py-2.5 rounded-lg border transition-all text-left",
                     active
-                      ? "border-neon-red/60 bg-neon-red/10 text-neon-red shadow-[0_0_12px_hsl(var(--neon-red)/0.3)]"
-                      : "border-border/40 text-foreground/70 hover:border-neon-red/40 hover:text-neon-red"
+                      ? "border-red-500/50 bg-red-500/10 text-red-400 shadow-[0_0_15px_rgba(239,68,68,0.2)]"
+                      : "border-white/10 bg-black/40 text-white/60 hover:border-red-500/30 hover:text-red-400"
                   )}
                 >
-                  <span className="text-muted-foreground mr-1">›</span>{a}
+                  <span className={cn("text-[10px]", active ? "text-red-400" : "text-white/30")}>▸</span>
+                  <span className="text-[10px] font-bold uppercase tracking-wider">{a}</span>
                 </button>
               );
             })}
           </div>
-        </Section>
+        </div>
 
-        {/* Sliders */}
-        <Section label="Configuration">
-          <Slider label="Intensity" value={p.intensity} max={100} unit="%" onChange={p.onIntensity} color="neon-red" />
-          <Slider label="Duration" value={p.duration} max={300} unit="s" onChange={p.onDuration} color="neon-amber" />
-        </Section>
-
-        <Section label="Telemetry">
-          <div className="space-y-1.5 text-[10px] font-mono">
-            <Row k="Target Surface" v="prod-cluster.us-east" />
-            <Row k="Vector Score" v={`${(p.intensity * 0.087).toFixed(2)} CVSS`} valueClass="neon-text-amber" />
-            <Row k="Est. Packets" v={`${(p.intensity * p.duration * 142).toLocaleString()}/s`} />
-            <Row k="AI Defenders" v="14 active" valueClass="neon-text-green" />
+        {/* 3. Configuration */}
+        <div>
+          <div className="flex items-center gap-2 mb-3">
+            <span className="flex items-center justify-center h-5 w-5 rounded bg-cyan-500/20 text-[10px] font-bold text-cyan-400">3</span>
+            <span className="text-[10px] font-bold uppercase tracking-wider text-white/70">Configuration</span>
           </div>
-        </Section>
+          <div className="space-y-4">
+            {/* Intensity */}
+            <div>
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-[10px] uppercase tracking-wider text-white/50">Intensity</span>
+                <span className="text-sm font-bold text-red-400">{p.intensity}%</span>
+              </div>
+              <div className="relative h-2 bg-white/10 rounded-full overflow-hidden">
+                <div
+                  className="absolute inset-y-0 left-0 bg-gradient-to-r from-red-500 to-red-400 rounded-full"
+                  style={{ width: `${p.intensity}%` }}
+                />
+              </div>
+              <input
+                type="range"
+                min={0}
+                max={100}
+                value={p.intensity}
+                onChange={(e) => p.onIntensity(Number(e.target.value))}
+                className="w-full h-2 -mt-2 opacity-0 cursor-pointer relative z-10"
+              />
+            </div>
+            {/* Duration */}
+            <div>
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-[10px] uppercase tracking-wider text-white/50">Duration</span>
+                <span className="text-sm font-bold text-white/80">{p.duration} <span className="text-[10px] text-white/40">sec</span></span>
+              </div>
+              <div className="relative h-2 bg-white/10 rounded-full overflow-hidden">
+                <div
+                  className="absolute inset-y-0 left-0 bg-gradient-to-r from-cyan-500 to-cyan-400 rounded-full"
+                  style={{ width: `${(p.duration / 300) * 100}%` }}
+                />
+              </div>
+              <input
+                type="range"
+                min={30}
+                max={300}
+                value={p.duration}
+                onChange={(e) => p.onDuration(Number(e.target.value))}
+                className="w-full h-2 -mt-2 opacity-0 cursor-pointer relative z-10"
+              />
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* Actions */}
-      <div className="border-t border-border/40 p-3 space-y-2 bg-cyber-bg/40">
+      <div className="p-4 space-y-3 border-t border-white/10 bg-black/40">
         <button
           onClick={p.onStart}
           disabled={p.running}
           className={cn(
-            "w-full relative group overflow-hidden rounded-md py-3 px-4 font-display font-bold text-sm uppercase tracking-[0.2em] transition-all",
+            "w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-lg font-bold text-sm uppercase tracking-wider transition-all",
             p.running
-              ? "bg-muted/30 text-muted-foreground cursor-not-allowed"
-              : "bg-gradient-to-r from-neon-red via-[hsl(15_100%_55%)] to-neon-red text-white shadow-[0_0_25px_hsl(var(--neon-red)/0.5)] hover:shadow-[0_0_35px_hsl(var(--neon-red)/0.7)]"
+              ? "bg-white/10 text-white/40 cursor-not-allowed"
+              : "bg-gradient-to-r from-red-600 to-red-500 text-white shadow-[0_0_25px_rgba(239,68,68,0.4)] hover:shadow-[0_0_35px_rgba(239,68,68,0.6)] border border-red-400/50"
           )}
         >
-          <span className="relative flex items-center justify-center gap-2">
-            <Play className="h-4 w-4 fill-current" />
-            {p.running ? "Simulation Running" : "Start Simulation"}
-          </span>
-          {!p.running && (
-            <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
-          )}
+          <Play className="h-4 w-4 fill-current" />
+          {p.running ? "Simulation Running" : "Start Simulation"}
         </button>
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-2 gap-3">
           <button
             onClick={p.onStop}
-            className="flex items-center justify-center gap-1.5 py-2 rounded border border-border/60 hover:border-neon-amber/60 hover:text-neon-amber text-[11px] font-bold uppercase tracking-wider transition-all"
+            className="flex items-center justify-center gap-2 py-2.5 rounded-lg border border-white/20 bg-black/40 text-white/70 hover:border-red-400/50 hover:text-red-400 text-xs font-bold uppercase tracking-wider transition-all"
           >
-            <Square className="h-3 w-3" /> Stop
+            <Square className="h-3.5 w-3.5" /> Stop
           </button>
           <button
             onClick={p.onReset}
-            className="flex items-center justify-center gap-1.5 py-2 rounded border border-border/60 hover:border-primary/60 hover:text-primary text-[11px] font-bold uppercase tracking-wider transition-all"
+            className="flex items-center justify-center gap-2 py-2.5 rounded-lg border border-white/20 bg-black/40 text-white/70 hover:border-cyan-400/50 hover:text-cyan-400 text-xs font-bold uppercase tracking-wider transition-all"
           >
-            <RotateCcw className="h-3 w-3" /> Reset
+            <RotateCcw className="h-3.5 w-3.5" /> Reset
           </button>
         </div>
       </div>
@@ -151,42 +192,3 @@ export const SimulationPanel = (p: Props) => {
   );
 };
 
-const Section = ({ label, children }: { label: string; children: React.ReactNode }) => (
-  <div>
-    <div className="flex items-center gap-2 mb-2">
-      <span className="text-[9px] font-bold uppercase tracking-[0.25em] text-primary/70">{label}</span>
-      <div className="flex-1 h-px bg-gradient-to-r from-primary/30 to-transparent" />
-    </div>
-    <div className="space-y-2">{children}</div>
-  </div>
-);
-
-const Slider = ({ label, value, max, unit, onChange, color }: { label: string; value: number; max: number; unit: string; onChange: (n: number) => void; color: string }) => (
-  <div>
-    <div className="flex items-center justify-between mb-1.5">
-      <span className="text-[10px] uppercase tracking-wider text-muted-foreground">{label}</span>
-      <span className={`text-xs font-bold font-mono text-${color}`}>{value}{unit}</span>
-    </div>
-    <div className="relative h-1.5 bg-muted/40 rounded-full overflow-hidden">
-      <div
-        className={`absolute inset-y-0 left-0 bg-${color} rounded-full shadow-[0_0_8px_currentColor]`}
-        style={{ width: `${(value / max) * 100}%` }}
-      />
-    </div>
-    <input
-      type="range"
-      min={0}
-      max={max}
-      value={value}
-      onChange={(e) => onChange(Number(e.target.value))}
-      className="w-full h-1.5 -mt-1.5 opacity-0 cursor-pointer"
-    />
-  </div>
-);
-
-const Row = ({ k, v, valueClass }: { k: string; v: string; valueClass?: string }) => (
-  <div className="flex justify-between items-center px-2 py-1 rounded bg-muted/20">
-    <span className="text-muted-foreground">{k}</span>
-    <span className={cn("font-bold text-foreground", valueClass)}>{v}</span>
-  </div>
-);

@@ -34,22 +34,22 @@ const TIMELINE_STEPS = [
 ];
 
 const Index = () => {
-  const [running, setRunning] = useState(false);
+  const [running, setRunning] = useState(true);
   const [mode, setMode] = useState<"autonomous" | "assisted">("autonomous");
-  const [category, setCategory] = useState("auth");
-  const [attack, setAttack] = useState("Brute Force");
+  const [category, setCategory] = useState("network");
+  const [attack, setAttack] = useState("DDoS");
   const [intensity, setIntensity] = useState(72);
   const [duration, setDuration] = useState(120);
 
-  const [riskScore, setRiskScore] = useState(2.4);
-  const [threatsBlocked, setThreatsBlocked] = useState(14829);
-  const [attacksDetected, setAttacksDetected] = useState(0);
-  const [activeStage, setActiveStage] = useState(-1);
+  const [riskScore, setRiskScore] = useState(9.4);
+  const [threatsBlocked, setThreatsBlocked] = useState(15095);
+  const [attacksDetected, setAttacksDetected] = useState(257);
+  const [activeStage, setActiveStage] = useState(3);
   const [logs, setLogs] = useState<LogEntry[]>([]);
-  const [timelineProgress, setTimelineProgress] = useState(0);
-  const [trappedSessions, setTrappedSessions] = useState(0);
+  const [timelineProgress, setTimelineProgress] = useState(4);
+  const [trappedSessions, setTrappedSessions] = useState(3);
 
-  const stageRef = useRef(0);
+  const stageRef = useRef(3);
 
   // Seed initial logs
   useEffect(() => {
@@ -160,7 +160,7 @@ const Index = () => {
   }), [running, trappedSessions]);
 
   return (
-    <main className="h-screen w-screen flex flex-col overflow-hidden text-foreground">
+    <main className="h-screen w-screen flex flex-col overflow-hidden bg-[#050A14] text-white">
       <h1 className="sr-only">SentinelAI Cyber Defense Control Room</h1>
 
       <TopBar
@@ -172,9 +172,10 @@ const Index = () => {
         onModeToggle={() => setMode((m) => m === "autonomous" ? "assisted" : "autonomous")}
       />
 
-      {/* Main 3-column area */}
+      {/* Main 12-column layout area */}
       <div className="flex-1 grid grid-cols-12 gap-3 p-3 min-h-0">
-        <div className="col-span-3 min-h-0">
+        {/* Left sidebar: 3 columns (25%) */}
+        <div className="col-span-3 min-h-0 h-full">
           <SimulationPanel
             running={running}
             selectedCategory={category}
@@ -190,16 +191,18 @@ const Index = () => {
             onReset={handleReset}
           />
         </div>
-        <div className="col-span-6 min-h-0">
+        {/* Center: 6 columns (50%) */}
+        <div className="col-span-6 min-h-0 h-full">
           <CoreVisualization activeStage={activeStage} running={running} />
         </div>
-        <div className="col-span-3 min-h-0">
+        {/* Right sidebar: 3 columns (25%) */}
+        <div className="col-span-3 min-h-0 h-full">
           <AICopilot {...copilotData} running={running} />
         </div>
       </div>
 
-      {/* Bottom area */}
-      <div className="h-[260px] px-3 pb-3 min-h-0">
+      {/* Bottom area: 12-column with 3 equal cards (4 cols each) */}
+      <div className="h-[220px] px-3 pb-3 min-h-0">
         <BottomSection logs={logs} timeline={timeline} deception={deception} running={running} />
       </div>
     </main>
