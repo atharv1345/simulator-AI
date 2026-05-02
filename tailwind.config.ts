@@ -3,6 +3,11 @@ import type { Config } from "tailwindcss";
 export default {
   darkMode: ["class"],
   content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
+  safelist: [
+    { pattern: /(bg|text|border|from|to|via)-neon-(cyan|blue|red|green|purple|amber)/ },
+    { pattern: /(bg|text|border)-neon-(cyan|blue|red|green|purple|amber)\/(5|10|20|30|40|50|60|70)/ },
+    { pattern: /shadow-\[0_0_\d+px_hsl\(var\(--neon-(cyan|blue|red|green|purple|amber)\)\)\]/ },
+  ],
   prefix: "",
   theme: {
     container: {
