@@ -2,95 +2,81 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --background: 215 70% 5%;
+    --foreground: 190 40% 92%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card: 215 50% 8%;
+    --card-foreground: 190 40% 92%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover: 215 60% 7%;
+    --popover-foreground: 190 40% 92%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 195 100% 55%;
+    --primary-foreground: 215 70% 5%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 215 40% 14%;
+    --secondary-foreground: 190 40% 92%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 215 35% 12%;
+    --muted-foreground: 195 20% 60%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 280 90% 65%;
+    --accent-foreground: 215 70% 5%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 95% 60%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --success: 145 90% 50%;
+    --success-foreground: 215 70% 5%;
 
-    --radius: 0.5rem;
+    --warning: 40 100% 55%;
+    --warning-foreground: 215 70% 5%;
 
-    --sidebar-background: 0 0% 98%;
+    --danger: 350 95% 58%;
+    --danger-foreground: 0 0% 100%;
 
-    --sidebar-foreground: 240 5.3% 26.1%;
+    --border: 200 60% 25%;
+    --input: 215 40% 14%;
+    --ring: 195 100% 55%;
 
-    --sidebar-primary: 240 5.9% 10%;
+    --radius: 0.75rem;
 
-    --sidebar-primary-foreground: 0 0% 98%;
+    /* Cyber-specific tokens */
+    --cyber-bg: 215 80% 4%;
+    --cyber-panel: 215 55% 7%;
+    --cyber-grid: 195 100% 55%;
+    --neon-cyan: 190 100% 55%;
+    --neon-blue: 215 100% 60%;
+    --neon-red: 350 100% 60%;
+    --neon-green: 145 100% 55%;
+    --neon-purple: 280 100% 65%;
+    --neon-amber: 40 100% 60%;
 
-    --sidebar-accent: 240 4.8% 95.9%;
+    --gradient-panel: linear-gradient(145deg, hsl(215 55% 9% / 0.85), hsl(215 70% 5% / 0.65));
+    --gradient-cyan: linear-gradient(135deg, hsl(190 100% 55%), hsl(215 100% 60%));
+    --gradient-attack: linear-gradient(135deg, hsl(350 100% 60%), hsl(15 100% 55%));
+    --gradient-safe: linear-gradient(135deg, hsl(145 100% 55%), hsl(170 100% 50%));
+    --gradient-danger-glow: radial-gradient(circle, hsl(350 100% 60% / 0.4), transparent 70%);
 
-    --sidebar-accent-foreground: 240 5.9% 10%;
+    --glow-cyan: 0 0 20px hsl(190 100% 55% / 0.5), 0 0 40px hsl(190 100% 55% / 0.2);
+    --glow-red: 0 0 20px hsl(350 100% 60% / 0.6), 0 0 40px hsl(350 100% 60% / 0.3);
+    --glow-green: 0 0 20px hsl(145 100% 55% / 0.5), 0 0 40px hsl(145 100% 55% / 0.2);
+    --glow-soft: 0 8px 32px hsl(195 100% 55% / 0.08);
 
-    --sidebar-border: 220 13% 91%;
+    --shadow-panel: 0 8px 32px hsl(215 90% 2% / 0.6), inset 0 1px 0 hsl(195 100% 55% / 0.08);
 
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 215 60% 6%;
+    --sidebar-foreground: 190 40% 92%;
+    --sidebar-primary: 195 100% 55%;
+    --sidebar-primary-foreground: 215 70% 5%;
+    --sidebar-accent: 215 40% 14%;
+    --sidebar-accent-foreground: 190 40% 92%;
+    --sidebar-border: 200 60% 25%;
+    --sidebar-ring: 195 100% 55%;
   }
 }
 
@@ -99,7 +85,119 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
-  body {
-    @apply bg-background text-foreground;
+  html, body, #root {
+    @apply h-full;
   }
+
+  body {
+    @apply bg-background text-foreground font-mono antialiased;
+    background-image:
+      radial-gradient(ellipse at top left, hsl(215 100% 12% / 0.4), transparent 50%),
+      radial-gradient(ellipse at bottom right, hsl(280 80% 12% / 0.3), transparent 50%),
+      linear-gradient(hsl(195 100% 55% / 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(195 100% 55% / 0.025) 1px, transparent 1px);
+    background-size: auto, auto, 40px 40px, 40px 40px;
+    background-color: hsl(var(--cyber-bg));
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background: var(--gradient-panel);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--border) / 0.4);
+    box-shadow: var(--shadow-panel);
+    border-radius: var(--radius);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .glass-panel::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.6), transparent);
+  }
+
+  .panel-header {
+    @apply flex items-center justify-between px-4 py-2.5 border-b border-border/40;
+    background: hsl(var(--primary) / 0.03);
+  }
+
+  .panel-title {
+    @apply text-[10px] font-bold uppercase tracking-[0.2em] text-primary/80 flex items-center gap-2;
+  }
+
+  .neon-text-cyan { color: hsl(var(--neon-cyan)); text-shadow: 0 0 12px hsl(var(--neon-cyan) / 0.7); }
+  .neon-text-red { color: hsl(var(--neon-red)); text-shadow: 0 0 12px hsl(var(--neon-red) / 0.7); }
+  .neon-text-green { color: hsl(var(--neon-green)); text-shadow: 0 0 12px hsl(var(--neon-green) / 0.7); }
+  .neon-text-amber { color: hsl(var(--neon-amber)); text-shadow: 0 0 12px hsl(var(--neon-amber) / 0.7); }
+
+  .scan-line::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 0%, hsl(var(--primary) / 0.08) 50%, transparent 100%);
+    background-size: 100% 8px;
+    pointer-events: none;
+    animation: scanline 8s linear infinite;
+  }
+
+  .data-flow {
+    stroke-dasharray: 6 6;
+    animation: dash 1.2s linear infinite;
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(hsl(var(--primary) / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--primary) / 0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
+
+@layer utilities {
+  .text-glow-primary { text-shadow: 0 0 10px hsl(var(--primary) / 0.6); }
+  .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: hsl(var(--muted) / 0.3); }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.3);
+    border-radius: 3px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover { background: hsl(var(--primary) / 0.5); }
+}
+
+@keyframes scanline {
+  0% { background-position: 0 -100%; }
+  100% { background-position: 0 100%; }
+}
+
+@keyframes dash {
+  to { stroke-dashoffset: -24; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 8px currentColor); }
+  50% { opacity: 0.6; filter: drop-shadow(0 0 16px currentColor); }
+}
+
+@keyframes flow-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes ticker {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+@keyframes radar {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
