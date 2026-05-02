@@ -13,12 +13,31 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        mono: ['"JetBrains Mono"', '"Fira Code"', 'ui-monospace', 'monospace'],
+        display: ['"Orbitron"', '"JetBrains Mono"', 'sans-serif'],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
+        success: { DEFAULT: "hsl(var(--success))", foreground: "hsl(var(--success-foreground))" },
+        warning: { DEFAULT: "hsl(var(--warning))", foreground: "hsl(var(--warning-foreground))" },
+        danger: { DEFAULT: "hsl(var(--danger))", foreground: "hsl(var(--danger-foreground))" },
+        neon: {
+          cyan: "hsl(var(--neon-cyan))",
+          blue: "hsl(var(--neon-blue))",
+          red: "hsl(var(--neon-red))",
+          green: "hsl(var(--neon-green))",
+          purple: "hsl(var(--neon-purple))",
+          amber: "hsl(var(--neon-amber))",
+        },
+        cyber: {
+          bg: "hsl(var(--cyber-bg))",
+          panel: "hsl(var(--cyber-panel))",
+        },
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
@@ -64,26 +83,24 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       keyframes: {
-        "accordion-down": {
-          from: {
-            height: "0",
-          },
-          to: {
-            height: "var(--radix-accordion-content-height)",
-          },
-        },
-        "accordion-up": {
-          from: {
-            height: "var(--radix-accordion-content-height)",
-          },
-          to: {
-            height: "0",
-          },
-        },
+        "accordion-down": { from: { height: "0" }, to: { height: "var(--radix-accordion-content-height)" } },
+        "accordion-up": { from: { height: "var(--radix-accordion-content-height)" }, to: { height: "0" } },
+        "fade-in": { "0%": { opacity: "0", transform: "translateY(8px)" }, "100%": { opacity: "1", transform: "translateY(0)" } },
+        "pulse-glow": { "0%,100%": { opacity: "1", filter: "drop-shadow(0 0 8px currentColor)" }, "50%": { opacity: "0.6", filter: "drop-shadow(0 0 18px currentColor)" } },
+        "flow-pulse": { "0%,100%": { transform: "scale(1)", opacity: "0.9" }, "50%": { transform: "scale(1.08)", opacity: "1" } },
+        "blink": { "0%,100%": { opacity: "1" }, "50%": { opacity: "0.3" } },
+        "radar": { "0%": { transform: "rotate(0deg)" }, "100%": { transform: "rotate(360deg)" } },
+        "ticker": { "0%": { transform: "translateY(0)" }, "100%": { transform: "translateY(-50%)" } },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "fade-in": "fade-in 0.4s ease-out",
+        "pulse-glow": "pulse-glow 2s ease-in-out infinite",
+        "flow-pulse": "flow-pulse 1.8s ease-in-out infinite",
+        "blink": "blink 1.2s ease-in-out infinite",
+        "radar": "radar 4s linear infinite",
+        "ticker": "ticker 30s linear infinite",
       },
     },
   },
